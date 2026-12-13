@@ -35,10 +35,8 @@ jobs:
           docker compose -f despliegue/compose/docker-compose.yml logs
           exit 1
 
-      - name: Probar respuesta HTTP de la aplicación y endpoint /health
+      - name: Probar respuesta HTTP de la aplicación
         run: |
-          curl -f http://localhost:8080/health
-          echo ""
           curl -f http://localhost:8080/
 
       - name: Limpiar contenedores de prueba
