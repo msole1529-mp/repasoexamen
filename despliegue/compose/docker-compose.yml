@@ -13,7 +13,7 @@ services:
     networks:
       - red_examen
     healthcheck:
-      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized && mysqladmin ping -h localhost -u operador -pop2026"]
+      test: ["CMD-SHELL", "healthcheck.sh --connect --innodb_initialized && mariadb-admin ping -h 127.0.0.1 -u operador -pop2026"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -38,7 +38,7 @@ services:
     networks:
       - red_examen
     healthcheck:
-      test: ["CMD-SHELL", "pgrep apache2 > /dev/null && curl -fs http://localhost/health > /dev/null"]
+      test: ["CMD-SHELL", "pgrep apache2 > /dev/null && curl -fs http://localhost/ > /dev/null"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -50,31 +50,6 @@ volumes:
 networks:
   red_examen:
     driver: bridge
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 
